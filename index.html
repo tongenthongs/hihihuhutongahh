@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Entong Store" />
+    <link rel="icon" type="image/png" href="/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <script>
+      window.deferredPWAInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.deferredPWAInstallPrompt = e;
+        window.deferredPrompt = e;
+        window.dispatchEvent(new Event('pwa-prompt-ready'));
+        window.dispatchEvent(new Event('pwa-ready'));
+        console.log("✅ Native PWA Install Prompt ready to trigger.");
+      });
+
+      window.addEventListener('appinstalled', () => {
+        window.deferredPWAInstallPrompt = null;
+        window.deferredPrompt = null;
+        try {
+          localStorage.setItem('pwa_installed', 'true');
+        } catch (err) {}
+        console.log("✅ Aplikasi Entong Store berhasil terinstal.");
+      });
+    </script>
+    <title>Entong Store — Pusat Layanan Top Up & Joki Game Terpercaya</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
